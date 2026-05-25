@@ -1,38 +1,376 @@
-.App {
-  text-align: center;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   min-height: 100vh;
+  transition: background 0.4s;
+}
+
+body.professional {
+  background-color: #1e2433;
+  color: #e8eaf0;
+}
+
+body.vibrant {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f64f59 100%);
+  min-height: 100vh;
+  color: #fff;
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+/* ── Theme Toggle ── */
+.theme-toggle {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 2rem;
 }
 
-.App-link {
-  color: #61dafb;
+.toggle-label {
+  font-size: 14px;
+  font-weight: 500;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.professional .toggle-label { color: #5a6175; }
+.vibrant .toggle-label { color: rgba(255,255,255,0.6); }
+.professional .toggle-label.active { color: #e8eaf0; }
+.vibrant .toggle-label.active { color: #fff; }
+
+.toggle-switch {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.toggle-switch input { display: none; }
+
+.toggle-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  transition: background 0.3s;
+}
+
+.professional .toggle-track { background: #f4622a; }
+.vibrant .toggle-track { background: rgba(255,255,255,0.35); }
+
+.toggle-thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+.toggle-switch.on .toggle-thumb { transform: translateX(24px); }
+
+/* ── Header ── */
+.header { margin-bottom: 2.5rem; }
+
+.professional .header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.8px;
+}
+
+.professional .header h1 span {
+  color: #f4622a;
+}
+
+.professional .header p {
+  margin-top: 0.5rem;
+  font-size: 16px;
+  color: #8a92a6;
+}
+
+.vibrant .header h1 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -1px;
+}
+
+.vibrant .header p {
+  margin-top: 0.5rem;
+  font-size: 16px;
+  color: rgba(255,255,255,0.8);
+}
+
+/* ── Cards ── */
+.professional .card {
+  background: #252b3b;
+  border: 1px solid #2e3548;
+  border-radius: 14px;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.professional .card-accent {
+  border-left: 3px solid #f4622a;
+}
+
+.vibrant .card {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Upload Area ── */
+.upload-area {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.professional .file-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  height: 42px;
+  background: #1e2433;
+  border: 1px solid #3a4155;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #c8ccd6;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.professional .file-label:hover {
+  border-color: #f4622a;
+  color: #f4622a;
+}
+
+.vibrant .file-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 20px;
+  height: 44px;
+  background: rgba(255,255,255,0.2);
+  border: 1.5px solid rgba(255,255,255,0.5);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.vibrant .file-label:hover { background: rgba(255,255,255,0.3); }
+
+.file-label input { display: none; }
+
+.professional .file-name { font-size: 15px; color: #5a6175; flex: 1; }
+.vibrant .file-name { font-size: 15px; color: rgba(255,255,255,0.75); flex: 1; }
+
+.file-name.selected { font-weight: 500; }
+.professional .file-name.selected { color: #c8ccd6; }
+.vibrant .file-name.selected { color: #fff; }
+
+/* ── Translate Button ── */
+.professional .translate-btn {
+  padding: 0 28px;
+  height: 42px;
+  background: #f4622a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.professional .translate-btn:hover {
+  background: #e0551f;
+  transform: translateY(-1px);
+}
+
+.vibrant .translate-btn {
+  padding: 0 28px;
+  height: 44px;
+  background: #fff;
+  color: #764ba2;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+  white-space: nowrap;
+}
+
+.vibrant .translate-btn:hover { transform: translateY(-2px); }
+
+.translate-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ── Results ── */
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.results-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.professional .download-btn {
+  padding: 0 16px;
+  height: 34px;
+  background: transparent;
+  color: #f4622a;
+  border: 1px solid #f4622a;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.professional .download-btn:hover {
+  background: #f4622a;
+  color: #fff;
+}
+
+.vibrant .download-btn {
+  padding: 0 16px;
+  height: 34px;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.vibrant .download-btn:hover { background: rgba(255,255,255,0.35); }
+
+.professional .results-header h2 { font-size: 16px; font-weight: 600; color: #e8eaf0; }
+.vibrant .results-header h2 { font-size: 17px; font-weight: 700; color: #fff; }
+
+.professional .badge {
+  font-size: 13px;
+  color: #f4622a;
+  background: rgba(244,98,42,0.12);
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(244,98,42,0.25);
+}
+
+.vibrant .badge {
+  font-size: 13px;
+  color: #fff;
+  background: rgba(255,255,255,0.2);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.professional .results-table th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5a6175;
+  border-bottom: 1px solid #2e3548;
+}
+
+.vibrant .results-table th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255,255,255,0.6);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.professional .results-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid #2a3040;
+  color: #c8ccd6;
+  line-height: 1.5;
+  vertical-align: top;
+}
+
+.vibrant .results-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  color: #fff;
+  line-height: 1.5;
+  vertical-align: top;
+}
+
+.results-table tr:last-child td { border-bottom: none; }
+
+.professional .results-table tr:hover td { background: #2a3142; }
+.vibrant .results-table tr:hover td { background: rgba(255,255,255,0.05); }
+
+.professional td.spanish { color: #f4622a; font-weight: 500; }
+.vibrant td.spanish { color: #ffd700; font-weight: 600; }
+
+/* ── Spinner ── */
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.professional .spinner {
+  border: 2px solid rgba(255,255,255,0.2);
+  border-top-color: #fff;
+}
+
+.vibrant .spinner {
+  border: 2px solid rgba(118,75,162,0.3);
+  border-top-color: #764ba2;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
